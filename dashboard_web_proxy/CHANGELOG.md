@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.7](https://github.com/bakerkj/hass-apps/compare/dashboard_web_proxy-v0.0.6...dashboard_web_proxy-v0.0.7) (2026-12-04)
+
+
+### Miscellaneous Chores
+
+* **deps:** update alpine apk packages ([#676](https://github.com/bakerkj/hass-apps/issues/676)) ([0f629fb](https://github.com/bakerkj/hass-apps/commit/0f629fb2a1fc9dadb14cb83a88944b34fc3ca248))
+* **deps:** update alpine apk packages to v1.30.8-r0 ([#661](https://github.com/bakerkj/hass-apps/issues/661)) ([99a0ca9](https://github.com/bakerkj/hass-apps/commit/99a0ca95574092403c535094ade2c1e2fa1e2e00))
+
 ## [0.0.6](https://github.com/bakerkj/hass-apps/compare/dashboard_web_proxy-v0.0.5...dashboard_web_proxy-v0.0.6) (2026-11-20)
 
 
