@@ -17,11 +17,11 @@ LABEL \
 # --repository scopes the alternate repo to the second apk call only, so
 # future stable updates can't accidentally come from edge.
 RUN --mount=type=cache,target=/var/cache/apk apk add \
-      python3=3.14.10-r2 \
+      python3=3.14.11-r0 \
       uv=0.11.19-r2 \
  && apk add \
       --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing \
-      igt-gpu-tools=2.3-r0
+      igt-gpu-tools=2.6-r0
 
 # aiomqtt is not packaged in any Alpine branch, so it comes in via uv. It needs
 # paho 2.x, which is likewise newer than the py3-paho-mqtt apk.
