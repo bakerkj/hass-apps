@@ -21,7 +21,7 @@ RUN --mount=type=cache,target=/var/cache/apk apk add \
       uv=0.11.19-r2 \
  && apk add \
       --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing \
-      igt-gpu-tools=2.3-r0
+      igt-gpu-tools=2.6-r0
 
 # aiomqtt is not packaged in any Alpine branch, so it comes in via uv. It needs
 # paho 2.x, which is likewise newer than the py3-paho-mqtt apk.
