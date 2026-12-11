@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.8](https://github.com/bakerkj/hass-apps/compare/dashboard_entity_proxy-v0.1.7...dashboard_entity_proxy-v0.1.8) (2026-12-11)
+
+
+### Miscellaneous Chores
+
+* **deps:** apk wave bump (python3=3.14.11-r0, nginx, ffmpeg, docker-cli, ...) without .python-version ([#684](https://github.com/bakerkj/hass-apps/issues/684)) ([20dcea5](https://github.com/bakerkj/hass-apps/commit/20dcea5b175c46fbe30a8d03d22e48e0c8c60779))
+* **deps:** update alpine apk packages to v1.30.9-r0 ([#693](https://github.com/bakerkj/hass-apps/issues/693)) ([7d84b9e](https://github.com/bakerkj/hass-apps/commit/7d84b9e67477cabdcdeb22232228ec8c372f5962))
+
 ## [0.1.7](https://github.com/bakerkj/hass-apps/compare/dashboard_entity_proxy-v0.1.6...dashboard_entity_proxy-v0.1.7) (2026-12-04)
 
 
