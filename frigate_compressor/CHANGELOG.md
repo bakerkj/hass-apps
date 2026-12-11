@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.63](https://github.com/bakerkj/hass-apps/compare/frigate_compressor-v0.0.62...frigate_compressor-v0.0.63) (2026-12-11)
+
+
+### Miscellaneous Chores
+
+* **deps:** apk wave bump (python3=3.14.11-r0, nginx, ffmpeg, docker-cli, ...) without .python-version ([#684](https://github.com/bakerkj/hass-apps/issues/684)) ([20dcea5](https://github.com/bakerkj/hass-apps/commit/20dcea5b175c46fbe30a8d03d22e48e0c8c60779))
+
 ## [0.0.62](https://github.com/bakerkj/hass-apps/compare/frigate_compressor-v0.0.61...frigate_compressor-v0.0.62) (2026-12-04)
 
 
