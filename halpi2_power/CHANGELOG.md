@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.5](https://github.com/bakerkj/hass-apps/compare/halpi2_power-v0.0.4...halpi2_power-v0.0.5) (2026-12-31)
+
+
+### Miscellaneous Chores
+
+* **base:** bring addons green on HA base 3.25 ([#718](https://github.com/bakerkj/hass-apps/issues/718)) ([5f57931](https://github.com/bakerkj/hass-apps/commit/5f5793135cb253cea047d077905a9cc79a5aba5c))
+
 ## [0.0.4](https://github.com/bakerkj/hass-apps/compare/halpi2_power-v0.0.3...halpi2_power-v0.0.4) (2026-12-19)
 
 
