@@ -2,7 +2,7 @@
 
 # Declared before the first FROM so it lands in global scope and is visible to
 # the runtime stage's FROM. An ARG declared inside a stage is not.
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 
 # ---------------------------------------------------------------------------
 # Build stage: cross-compile halpid/halpi for aarch64-musl.
@@ -57,7 +57,7 @@ RUN cargo build --release --target aarch64-unknown-linux-musl
 # ---------------------------------------------------------------------------
 # Runtime stage
 # ---------------------------------------------------------------------------
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 FROM ${BUILD_FROM}
 
 ARG BUILD_VERSION
