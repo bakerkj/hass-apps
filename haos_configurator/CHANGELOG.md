@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.9](https://github.com/bakerkj/hass-apps/compare/haos_configurator-v0.0.8...haos_configurator-v0.0.9) (2026-12-31)
+
+
+### Miscellaneous Chores
+
+* **base:** bring addons green on HA base 3.25 ([#718](https://github.com/bakerkj/hass-apps/issues/718)) ([5f57931](https://github.com/bakerkj/hass-apps/commit/5f5793135cb253cea047d077905a9cc79a5aba5c))
+
 ## [0.0.8](https://github.com/bakerkj/hass-apps/compare/haos_configurator-v0.0.7...haos_configurator-v0.0.8) (2026-12-19)
 
 
