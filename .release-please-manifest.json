@@ -1,5 +1,5 @@
 {
-  "birdnet_audio_stream": "0.1.21",
+  "birdnet_audio_stream": "0.1.22",
   "container_hooks": "0.1.7",
   "container_info_mqtt": "0.1.30",
   "dashboard_entity_proxy": "0.1.8",

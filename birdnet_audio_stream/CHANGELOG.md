@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.22](https://github.com/bakerkj/hass-apps/compare/birdnet_audio_stream-v0.1.21...birdnet_audio_stream-v0.1.22) (2026-12-31)
+
+
+### Miscellaneous Chores
+
+* **base:** bring addons green on HA base 3.25 ([#718](https://github.com/bakerkj/hass-apps/issues/718)) ([5f57931](https://github.com/bakerkj/hass-apps/commit/5f5793135cb253cea047d077905a9cc79a5aba5c))
+
 ## [0.1.21](https://github.com/bakerkj/hass-apps/compare/birdnet_audio_stream-v0.1.20...birdnet_audio_stream-v0.1.21) (2026-12-04)
 
 
