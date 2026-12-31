@@ -58,7 +58,7 @@ jobs:
           echo "$changed" | awk '{print "  " $0}'
 
           # Known addons whose tests this workflow runs.
-          ALL='container_hooks container_info_mqtt dashboard_entity_proxy dashboard_web_proxy direwolf_igate ffmpeg_snapshotter frigate_compressor halpi2_power haos_configurator intel_gpu_top_mqtt signalk signalk_bridge system_resource_tuner turbostat_mqtt'
+          ALL='birdnet_audio_stream container_hooks container_info_mqtt dashboard_entity_proxy dashboard_web_proxy direwolf_igate ffmpeg_snapshotter frigate_compressor halpi2_power haos_configurator intel_gpu_top_mqtt signalk signalk_bridge system_resource_tuner turbostat_mqtt'
 
           # ``WORKFLOW_PATH`` is matched as a literal (its dots are real
           # path characters, not ERE metacharacters); the other patterns
@@ -656,6 +656,57 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
+  birdnet-audio-stream-e2e:
+    name: BirdNET Audio Stream e2e
+    needs: discover
+    if:
+      contains(fromJson(needs.discover.outputs.addons), 'birdnet_audio_stream')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          cache-dependency-glob: "uv.lock"
+          cache-suffix: birdnet-audio-stream-e2e
+      # Build the real add-on image (FROM the HA base) with a GHA buildkit cache
+      # so the apk layer is reused across runs. The base version comes from the
+      # Dockerfile's BUILD_FROM default (renovate tracks it there). Surfaced to
+      # the test via ``BIRDNET_AUDIO_STREAM_IMAGE`` so it skips its own build.
+      - name: Verify uv.lock matches pyproject.toml
+        run: uv lock --check
+      - name: Install the locked environment
+        run: uv sync --group dev --frozen
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ./birdnet_audio_stream
+          load: true
+          tags: birdnet_audio_stream_e2e:ci
+          build-args: |
+            BUILD_VERSION=e2e
+          cache-from: type=gha,scope=birdnet-audio-stream-e2e
+          cache-to: type=gha,scope=birdnet-audio-stream-e2e,mode=max
+      - run:
+          uv run --no-sync pytest birdnet_audio_stream/tests/integration/ -m e2e
+          -v --junit-xml=junit.xml
+        env:
+          BIRDNET_AUDIO_STREAM_IMAGE: birdnet_audio_stream_e2e:ci
+      - uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2.26.0
+        if: ${{ !cancelled() }}
+        with:
+          check_name: "BirdNET Audio Stream e2e results"
+          files: junit.xml
+      - run: mv .coverage .coverage.birdnet_audio_stream_e2e
+        if: ${{ !cancelled() }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: coverage-birdnet-audio-stream-e2e
+          path: .coverage.birdnet_audio_stream_e2e
+          include-hidden-files: true
+          if-no-files-found: error
+
   tests-all:
     # Static-named fan-in over the unit + per-addon e2e jobs, so branch
     # protection has one stable context to require. The per-addon jobs cannot
@@ -683,6 +734,7 @@ jobs:
         signalk-e2e,
         halpi2-power-e2e,
         direwolf-igate-e2e,
+        birdnet-audio-stream-e2e,
       ]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-26.04
@@ -722,6 +774,7 @@ jobs:
         signalk-e2e,
         halpi2-power-e2e,
         direwolf-igate-e2e,
+        birdnet-audio-stream-e2e,
       ]
     # Report whatever coverage was produced even if a test job failed or was
     # skipped via the discover gate; the failing job (if any) already reds
