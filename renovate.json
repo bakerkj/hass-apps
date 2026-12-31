@@ -81,14 +81,14 @@
     },
     {
       "customType": "regex",
-      "description": "APK packages pinned in Alpine 3.24 Dockerfiles. Version lookups go through a custom datasource that reads Alpine's own APKINDEX for the pinned suites and returns a Renovate-shaped release list. Replaces the previous Repology datasource (see #6).",
+      "description": "APK packages pinned in Alpine 3.25 Dockerfiles. Version lookups go through a custom datasource that reads Alpine's own APKINDEX for the pinned suites and returns a Renovate-shaped release list. Replaces the previous Repology datasource (see #6).",
       "managerFilePatterns": ["/Dockerfile$/"],
       "matchStrings": [
         "\\s+(?<depName>[a-z][a-z0-9_+.-]*)=(?<currentValue>[\\d][\\w.-]+)"
       ],
       "datasourceTemplate": "custom.aports",
       "versioningTemplate": "loose",
-      "packageNameTemplate": "3.24-stable/{{depName}}"
+      "packageNameTemplate": "3.25-stable/{{depName}}"
     },
     {
       "customType": "regex",
@@ -186,14 +186,14 @@
       "groupName": "apt packages"
     },
     {
-      "description": "igt-gpu-tools comes from Alpine edge (master branch of aports), not the 3.24-stable branch. The proxy tries main → community → testing under whichever branch we point at.",
-      "matchPackageNames": ["3.24-stable/igt-gpu-tools"],
+      "description": "igt-gpu-tools comes from Alpine edge (master branch of aports), not the 3.25-stable branch. The proxy tries main → community → testing under whichever branch we point at.",
+      "matchPackageNames": ["3.25-stable/igt-gpu-tools"],
       "matchDatasources": ["custom.aports"],
       "overridePackageName": "master/igt-gpu-tools"
     },
     {
-      "description": "onevpl-intel-gpu comes from Alpine edge (master branch of aports), not the 3.24-stable branch.",
-      "matchPackageNames": ["3.24-stable/onevpl-intel-gpu"],
+      "description": "onevpl-intel-gpu comes from Alpine edge (master branch of aports), not the 3.25-stable branch.",
+      "matchPackageNames": ["3.25-stable/onevpl-intel-gpu"],
       "matchDatasources": ["custom.aports"],
       "overridePackageName": "master/onevpl-intel-gpu"
     },
@@ -210,7 +210,7 @@
       "enabled": false
     },
     {
-      "description": "Hold the Python runtime on the 3.14 line (Alpine 3.24's). Covers BOTH ``python`` and ``python3`` so an Alpine 3.15 publish ahead of uv support can't move the apk pins alone while ``.python-version`` stays at 3.14 (cf. #409). minimumReleaseAge gives uv time to catch up. Range form (``<3.15``) falls back to npm semver which reads ``3.14.10-r1`` as a prerelease and silently filters every apk bump out; the regex form matches ``3.14.<anything>`` directly and sidesteps that.",
+      "description": "Hold the Python runtime on the 3.14 line (Alpine 3.25's). Covers BOTH ``python`` and ``python3`` so an Alpine 3.15 publish ahead of uv support can't move the apk pins alone while ``.python-version`` stays at 3.14 (cf. #409). minimumReleaseAge gives uv time to catch up. Range form (``<3.15``) falls back to npm semver which reads ``3.14.10-r1`` as a prerelease and silently filters every apk bump out; the regex form matches ``3.14.<anything>`` directly and sidesteps that.",
       "matchDepNames": ["python", "python3"],
       "matchDatasources": ["docker", "custom.aports"],
       "allowedVersions": "/^3\\.14\\./",

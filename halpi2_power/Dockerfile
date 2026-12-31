@@ -78,8 +78,8 @@ LABEL \
 # custom manager (see renovate.json) can bump them.
 RUN --mount=type=cache,target=/var/cache/apk apk add \
       python3=3.14.11-r0 \
-      py3-paho-mqtt=1.6.1-r4 \
-      curl=8.23.0-r0
+      py3-paho-mqtt=1.6.1-r5 \
+      curl=8.24.0-r0
 
 # halpid resolves the group for its API socket via a hardcoded getgrnam("halpid")
 # in main.rs -- it is NOT the configurable `socket-group` (that one only covers

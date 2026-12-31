@@ -13,11 +13,11 @@ LABEL \
 
 # turbostat is part of linux-tools on Alpine
 RUN --mount=type=cache,target=/var/cache/apk apk add \
-      cpupower=7.1.5-r0 \
-      linux-tools=7.1.5-r0 \
+      cpupower=7.3.11-r0 \
+      linux-tools=7.3.11-r0 \
       python3=3.14.11-r0 \
-      util-linux=2.42.3-r1 \
-      uv=0.11.19-r2
+      util-linux=2.42.4-r3 \
+      uv=0.13.17-r0
 
 # aiomqtt is not packaged in any Alpine branch, so it comes in via uv. It needs
 # paho 2.x, which is likewise newer than the py3-paho-mqtt apk.

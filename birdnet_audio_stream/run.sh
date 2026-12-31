@@ -40,10 +40,10 @@ fi
 
 case "${INPUT_FORMAT}" in
   alsa)
-    INPUT_TEMPLATE="-hide_banner -loglevel ${FFMPEG_LOG_LEVEL} -fflags nobuffer -flags low_delay -thread_queue_size 512 -f alsa -channels ${CHANNELS} -sample_rate ${SAMPLE_RATE} -i {input} -vn -af volume=${FFMPEG_VOLUME} -ac ${CHANNELS} -ar ${SAMPLE_RATE}"
+    INPUT_TEMPLATE="-hide_banner -loglevel ${FFMPEG_LOG_LEVEL} -fflags nobuffer -flags low_delay -f alsa -channels ${CHANNELS} -sample_rate ${SAMPLE_RATE} -i {input} -vn -af volume=${FFMPEG_VOLUME} -ac ${CHANNELS} -ar ${SAMPLE_RATE}"
     ;;
   pulse)
-    INPUT_TEMPLATE="-hide_banner -loglevel ${FFMPEG_LOG_LEVEL} -fflags nobuffer -flags low_delay -thread_queue_size 512 -f pulse -channels ${CHANNELS} -sample_rate ${SAMPLE_RATE} -i {input} -vn -af volume=${FFMPEG_VOLUME} -ac ${CHANNELS} -ar ${SAMPLE_RATE}"
+    INPUT_TEMPLATE="-hide_banner -loglevel ${FFMPEG_LOG_LEVEL} -fflags nobuffer -flags low_delay -f pulse -channels ${CHANNELS} -sample_rate ${SAMPLE_RATE} -i {input} -vn -af volume=${FFMPEG_VOLUME} -ac ${CHANNELS} -ar ${SAMPLE_RATE}"
     ;;
   *)
     bashio::log.fatal "Unsupported input_format: ${INPUT_FORMAT}"
