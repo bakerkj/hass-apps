@@ -8,7 +8,7 @@
   "ffmpeg_snapshotter": "0.8.20",
   "frigate_compressor": "0.0.64",
   "halpi2_power": "0.0.4",
-  "haos_configurator": "0.0.8",
+  "haos_configurator": "0.0.9",
   "intel_gpu_top_mqtt": "0.3.34",
   "signalk": "0.0.3",
   "signalk_bridge": "0.0.13",
