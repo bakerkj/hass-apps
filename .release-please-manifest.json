@@ -3,7 +3,7 @@
   "container_hooks": "0.1.7",
   "container_info_mqtt": "0.1.30",
   "dashboard_entity_proxy": "0.1.8",
-  "dashboard_web_proxy": "0.0.8",
+  "dashboard_web_proxy": "0.0.9",
   "direwolf_igate": "0.0.7",
   "ffmpeg_snapshotter": "0.8.20",
   "frigate_compressor": "0.0.64",
