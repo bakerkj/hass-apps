@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 FROM ${BUILD_FROM}
 
 ARG BUILD_VERSION
@@ -18,7 +18,7 @@ LABEL \
 # future stable updates can't accidentally come from edge.
 RUN --mount=type=cache,target=/var/cache/apk apk add \
       python3=3.14.11-r0 \
-      uv=0.11.19-r2 \
+      uv=0.13.17-r0 \
  && apk add \
       --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing \
       igt-gpu-tools=2.6-r0

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 FROM ${BUILD_FROM}
 
 ARG BUILD_VERSION
@@ -19,15 +19,15 @@ LABEL \
 # the edge repos to the second apk call only, so future stable updates
 # can't accidentally come from edge.
 RUN --mount=type=cache,target=/var/cache/apk apk add \
-      ffmpeg=8.1.4-r0 \
-      intel-media-driver=26.2.1-r0 \
-      libva=2.23.0-r0 \
-      libva-utils=2.23.0-r0 \
-      mesa-va-gallium=26.1.6-r0 \
-      py3-paho-mqtt=1.6.1-r4 \
-      py3-yaml=6.0.3-r2 \
+      ffmpeg=9.1-r0 \
+      intel-media-driver=26.2.4-r0 \
+      libva=2.24.1-r0 \
+      libva-utils=2.24.0-r0 \
+      mesa-va-gallium=26.3.2-r0 \
+      py3-paho-mqtt=1.6.1-r5 \
+      py3-yaml=6.0.4-r0 \
       python3=3.14.11-r0 \
-      sqlite=3.54.1-r1 \
+      sqlite=3.54.1-r2 \
  && apk add \
       --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community \
       --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing \

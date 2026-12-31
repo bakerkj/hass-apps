@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 FROM ${BUILD_FROM}
 
 ARG BUILD_VERSION
@@ -12,8 +12,8 @@ LABEL \
     org.opencontainers.image.licenses="MIT"
 
 RUN --mount=type=cache,target=/var/cache/apk apk add \
-  docker-cli=29.9.3-r1 \
-  py3-paho-mqtt=1.6.1-r4 \
+  docker-cli=29.10.2-r0 \
+  py3-paho-mqtt=1.6.1-r5 \
   python3=3.14.11-r0
 
 COPY LICENSE.md /LICENSE

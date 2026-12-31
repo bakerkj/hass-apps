@@ -2,7 +2,7 @@
 
 # Declared before the first FROM so it lands in global scope and is visible to
 # the runtime stage's FROM. An ARG declared inside a stage is not.
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 
 # ---------------------------------------------------------------------------
 # Build stage: cross-compile halpid/halpi for aarch64-musl.
@@ -57,7 +57,7 @@ RUN cargo build --release --target aarch64-unknown-linux-musl
 # ---------------------------------------------------------------------------
 # Runtime stage
 # ---------------------------------------------------------------------------
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 FROM ${BUILD_FROM}
 
 ARG BUILD_VERSION
@@ -78,8 +78,8 @@ LABEL \
 # custom manager (see renovate.json) can bump them.
 RUN --mount=type=cache,target=/var/cache/apk apk add \
       python3=3.14.11-r0 \
-      py3-paho-mqtt=1.6.1-r4 \
-      curl=8.23.0-r0
+      py3-paho-mqtt=1.6.1-r5 \
+      curl=8.24.0-r0
 
 # halpid resolves the group for its API socket via a hardcoded getgrnam("halpid")
 # in main.rs -- it is NOT the configurable `socket-group` (that one only covers

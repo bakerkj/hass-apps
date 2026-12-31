@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 FROM ${BUILD_FROM}
 
 ARG BUILD_VERSION
@@ -16,7 +16,7 @@ LABEL \
 # nsenter comes from busybox in the HA base image.
 RUN --mount=type=cache,target=/var/cache/apk apk add \
       python3=3.14.11-r0 \
-      py3-yaml=6.0.3-r2
+      py3-yaml=6.0.4-r0
 
 COPY LICENSE.md /LICENSE
 COPY run.sh /run.sh

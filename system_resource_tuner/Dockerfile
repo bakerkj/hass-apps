@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 FROM ${BUILD_FROM}
 
 ARG BUILD_VERSION
@@ -13,8 +13,8 @@ LABEL \
 
 RUN --mount=type=cache,target=/var/cache/apk apk add \
   python3=3.14.11-r0 \
-  py3-pip=26.1.2-r1 \
-  uv=0.11.19-r2
+  py3-pip=26.2.1-r1 \
+  uv=0.13.17-r0
 RUN --mount=type=cache,target=/root/.cache/uv \
   uv pip install --system --break-system-packages \
     aiodocker==0.27.0

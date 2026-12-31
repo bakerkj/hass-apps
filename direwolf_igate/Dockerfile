@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 FROM ${BUILD_FROM}
 
 ARG BUILD_VERSION
@@ -15,9 +15,9 @@ RUN --mount=type=cache,target=/var/cache/apk set -eux; \
     apk add \
         direwolf=1.8.1-r1 \
         python3=3.14.11-r0 \
-        rtl-sdr=2.0.2-r1 \
+        rtl-sdr=2.0.3-r0 \
         su-exec=0.3-r0 \
-        uv=0.11.19-r2
+        uv=0.13.17-r0
 
 # aiomqtt is not packaged in any Alpine branch, so it comes in via uv. It needs
 # paho 2.x, which is likewise newer than the py3-paho-mqtt apk.
