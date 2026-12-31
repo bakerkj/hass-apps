@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.9](https://github.com/bakerkj/hass-apps/compare/dashboard_entity_proxy-v0.1.8...dashboard_entity_proxy-v0.1.9) (2026-12-31)
+
+
+### Miscellaneous Chores
+
+* **base:** bring addons green on HA base 3.25 ([#718](https://github.com/bakerkj/hass-apps/issues/718)) ([5f57931](https://github.com/bakerkj/hass-apps/commit/5f5793135cb253cea047d077905a9cc79a5aba5c))
+
 ## [0.1.8](https://github.com/bakerkj/hass-apps/compare/dashboard_entity_proxy-v0.1.7...dashboard_entity_proxy-v0.1.8) (2026-12-19)
 
 
